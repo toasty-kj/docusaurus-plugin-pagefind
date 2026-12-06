@@ -31,6 +31,8 @@ export default function pluginPagefind(
 		// about an expression dependency. The code only runs in the browser, so
 		// the warning is noise. Rspack + SWC (the Docusaurus v4 default) keeps
 		// the import() as is and never warns.
+		// TODO(#125): remove this hook when Docusaurus v3 support is dropped.
+		// https://github.com/toasty-kj/docusaurus-plugin-pagefind/issues/125
 		configureWebpack(_config, isServer) {
 			if (!isServer) return {}
 			return {
