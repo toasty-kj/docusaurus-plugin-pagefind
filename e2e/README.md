@@ -74,11 +74,13 @@ selects the site for the build script, `playwright.config.ts` and
 
 ### Bumping the canary
 
-The canary is pinned and bumped by hand (Dependabot ignores `@docusaurus/*`
-4.0.0 prereleases):
+Dependabot bumps the pin in its monthly run, in a PR of its own (the
+`docusaurus` group in `.github/dependabot.yml`). Its 7-day cooldown matches
+`minimumReleaseAge` in `pnpm-workspace.yaml`. When that PR fails
+`e2e (site-canary)`, or to bump by hand:
 
 1. Pick a version from `npm view @docusaurus/core time` **published at least 7
-   days ago** — `minimumReleaseAge` in `pnpm-workspace.yaml` refuses newer ones.
+   days ago** — `minimumReleaseAge` refuses newer ones.
 2. Set `@docusaurus/core` and `@docusaurus/preset-classic` in
    `fixtures/site-canary/package.json` to that exact version, then
    `pnpm install`. Raise `react` / `react-dom` if the canary's peer range moved.
