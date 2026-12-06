@@ -3,7 +3,11 @@ import type {
 	DocSearchModalProps,
 	DocSearchTransformClient
 } from '@docsearch/react'
-import { DocSearchButton, useDocSearchKeyboardEvents } from '@docsearch/react'
+import {
+	DocSearchButton,
+	DocSearchModal,
+	useDocSearchKeyboardEvents
+} from '@docsearch/react'
 import { useHistory } from '@docusaurus/router'
 import useBaseUrl from '@docusaurus/useBaseUrl'
 import type React from 'react'
@@ -19,16 +23,6 @@ import { createPortal } from 'react-dom'
 import { createPagefindSearch } from './PagefindClient'
 import type { DocSearchHit, HighlightSegment } from './transformHits'
 import './styles.css'
-
-type LazyModalProps = DocSearchModalProps
-let DocSearchModalComponent: React.ComponentType<LazyModalProps> | null = null
-
-async function importDocSearchModal() {
-	if (DocSearchModalComponent) return DocSearchModalComponent
-	const mod = await import('@docsearch/react/modal')
-	DocSearchModalComponent = mod.DocSearchModal
-	return DocSearchModalComponent
-}
 
 // Inline copies of mdi:hashtag and mdi:file-document-outline (24x24 viewBox)
 // so the search bar doesn't pull in @iconify/react for two static icons.
@@ -118,7 +112,7 @@ export default function SearchBar(): React.JSX.Element {
 	)
 
 	const onOpen = useCallback(() => {
-		void importDocSearchModal().then(() => setIsOpen(true))
+		setIsOpen(true)
 	}, [])
 
 	const onClose = useCallback(() => {
@@ -154,17 +148,11 @@ export default function SearchBar(): React.JSX.Element {
 
 	return (
 		<>
-			<DocSearchButton
-				onTouchStart={importDocSearchModal}
-				onFocus={importDocSearchModal}
-				onMouseOver={importDocSearchModal}
-				onClick={onOpen}
-				ref={searchButtonRef}
-			/>
-			{isOpen && DocSearchModalComponent && typeof document !== 'undefined'
+			<DocSearchButton onClick={onOpen} ref={searchButtonRef} />
+			{isOpen && typeof document !== 'undefined'
 				? createPortal(
 						<div className="pagefindModalShell">
-							<DocSearchModalComponent
+							<DocSearchModal
 								onClose={onClose}
 								initialScrollY={window.scrollY}
 								initialQuery={initialQuery}
