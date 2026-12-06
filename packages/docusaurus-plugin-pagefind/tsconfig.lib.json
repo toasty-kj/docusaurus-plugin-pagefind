@@ -1,0 +1,19 @@
+{
+	"extends": "../../tsconfig.base.json",
+	"compilerOptions": {
+		// nodenext picks the format per file: .ts stays CJS (no "type" field),
+		// .mts is emitted as genuine ESM (pagefindWorker.mts needs this).
+		"module": "nodenext",
+		"moduleResolution": "nodenext",
+		"outDir": "./dist",
+		"rootDir": "./src",
+		"noEmit": false,
+		"composite": true,
+		// Inside dist/ so deleting dist/ also invalidates the incremental state;
+		// kept out of the npm package by the "files" negation in package.json.
+		"tsBuildInfoFile": "./dist/tsconfig.lib.tsbuildinfo",
+		"types": ["@docusaurus/module-type-aliases", "node"]
+	},
+	"include": ["src/**/*"],
+	"exclude": ["src/**/*.spec.ts", "src/theme/**/*"]
+}

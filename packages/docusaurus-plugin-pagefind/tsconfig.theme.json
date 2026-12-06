@@ -4,6 +4,10 @@
 		"outDir": "./dist/theme",
 		"rootDir": "./src/theme",
 		"noEmit": false,
+		"composite": true,
+		// Inside dist/ so deleting dist/ also invalidates the incremental state;
+		// kept out of the npm package by the "files" negation in package.json.
+		"tsBuildInfoFile": "./dist/tsconfig.theme.tsbuildinfo",
 		"module": "esnext",
 		"moduleResolution": "bundler",
 		"types": ["@docusaurus/module-type-aliases"]

@@ -40,7 +40,7 @@ plugin entry point (`index.ts`), the indexing worker, or the theme.**
 pnpm install               # Install all workspace dependencies
 pnpm build                 # Compile plugin (tsc → dist/)
 pnpm test                  # Run Vitest unit tests
-pnpm typecheck             # tsc --noEmit (plugin only; skips src/theme/**)
+pnpm typecheck             # tsc --noEmit over plugin, theme and spec projects
 pnpm dev:wiki              # Build plugin then serve wiki at localhost:3000
 pnpm build:wiki            # Full wiki build (runs pagefind postBuild)
 
@@ -52,9 +52,9 @@ pnpm --filter docusaurus-plugin-pagefind exec vitest run -t "resolveOptions"
 pnpm exec biome check --write
 ```
 
-`pnpm typecheck` does not cover `src/theme/**` (the theme compiles under a separate
-tsconfig with different module resolution) — verify theme changes with `pnpm build`,
-not typecheck alone.
+The package `tsconfig.json` is a solution-style root that only references
+`tsconfig.lib.json`, `tsconfig.theme.json` and `tsconfig.spec.json`; never point plain
+`tsc` at it (it checks nothing). See `docs/architecture.md`.
 
 ## Release Process
 

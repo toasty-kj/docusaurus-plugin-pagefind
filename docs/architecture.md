@@ -95,7 +95,22 @@ in `index.ts`) — a runtime asset generated at build time, not a bundleable mod
 
 ## Build detail
 
-`pnpm build` runs tsc twice — `tsconfig.json` (`module: nodenext`, excludes `src/theme/**`)
-for the plugin, then `tsconfig.theme.json` (esnext/bundler) for the theme — then copies
-`styles.css` into `dist/`. The two tsconfigs exist because the plugin and the theme target
-different module systems; this is also why `pnpm typecheck` does not cover the theme.
+The package's `tsconfig.json` is a solution-style root (`"files": []` plus `references`)
+that owns no files itself. It points at three projects:
+
+- `tsconfig.lib.json` — the plugin (`module: nodenext`, excludes `src/theme/**` and specs)
+- `tsconfig.theme.json` — the theme (esnext/bundler, `jsx`, Docusaurus module aliases)
+- `tsconfig.spec.json` — the `*.spec.ts` files (type-check only, never emitted)
+
+Separate configs exist because the plugin and the theme target different module systems.
+The root exists because tsserver only discovers files named `tsconfig.json`; through the
+references, the IDE resolves every source file to the project that owns it, so editor
+diagnostics match the build. Do not run plain `tsc` against the root: it checks nothing.
+
+`pnpm build` runs `tsc -p tsconfig.lib.json`, then `tsc -p tsconfig.theme.json`, then
+copies `styles.css` into `dist/`. `pnpm typecheck` checks all three projects.
+
+Project references require `composite`, which makes tsc incremental. The `.tsbuildinfo`
+files are written inside `dist/` on purpose: if they lived outside it, deleting `dist/`
+would leave tsc believing the outputs are current, and the next build would emit nothing.
+The `"!dist/**/*.tsbuildinfo"` entry in the package `files` keeps them out of the npm tarball.

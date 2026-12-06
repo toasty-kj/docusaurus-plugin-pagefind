@@ -1,0 +1,10 @@
+{
+	"extends": "../../tsconfig.base.json",
+	"compilerOptions": {
+		"module": "nodenext",
+		"moduleResolution": "nodenext",
+		"noEmit": true,
+		"types": ["@docusaurus/module-type-aliases", "node"]
+	},
+	"include": ["src/**/*.spec.ts"]
+}
