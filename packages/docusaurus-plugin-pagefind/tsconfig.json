@@ -1,6 +1,8 @@
 {
 	// Solution-style root: tsserver only discovers files named tsconfig.json, so
 	// the IDE resolves each source file to the referenced project that owns it.
+	// The references are not composite on purpose: this root owns no files, so
+	// tsc does not require it, and composite would make the build incremental.
 	"files": [],
 	"references": [
 		{ "path": "./tsconfig.lib.json" },

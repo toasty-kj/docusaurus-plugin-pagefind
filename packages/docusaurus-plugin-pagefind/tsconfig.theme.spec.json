@@ -2,10 +2,7 @@
 	// Theme specs resolve modules the same way the theme build does.
 	"extends": "./tsconfig.theme.json",
 	"compilerOptions": {
-		"noEmit": true,
-		"composite": false,
-		"incremental": false,
-		"tsBuildInfoFile": null
+		"noEmit": true
 	},
 	"include": ["src/theme/**/*.spec.ts"],
 	"exclude": []

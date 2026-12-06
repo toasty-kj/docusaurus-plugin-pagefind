@@ -109,12 +109,14 @@ The root exists because tsserver only discovers files named `tsconfig.json`; thr
 references, the IDE resolves every source file to the project that owns it, so editor
 diagnostics match the build. Do not run plain `tsc` against the root: it checks nothing.
 
-`pnpm build` deletes `dist/`, runs `tsc -p tsconfig.lib.json`, then
-`tsc -p tsconfig.theme.json`, then copies `styles.css` into `dist/`. `pnpm typecheck`
-checks all four projects.
+`pnpm build` runs `tsc -p tsconfig.lib.json`, then `tsc -p tsconfig.theme.json`, then
+copies `styles.css` into `dist/`. `pnpm typecheck` checks all four projects.
 
-Project references require `composite`, which makes tsc incremental: `tsc -p` trusts its
-`.tsbuildinfo` and does not notice output files that were deleted. The build therefore
-starts from an empty `dist/`, and the `.tsbuildinfo` files live inside `dist/` so they are
-cleared with it. The `"!dist/**/*.tsbuildinfo"` entry in the package `files` keeps them
-out of the npm tarball.
+The referenced projects deliberately do not set `composite`. The TypeScript docs say
+referenced projects need it, but in practice tsc does not enforce that for a root that
+owns no files (verified with tsserver, `tsc -p` and `tsc -b` on TypeScript 5.9).
+`composite` would make every build incremental. `tsc -p` then trusts its `.tsbuildinfo`
+and does not notice output files deleted from `dist/`, so it never re-emits them. Without
+`composite`, every build emits all of `dist/`, as it did before the solution root existed.
+If a future TypeScript version starts demanding `composite` here, the build is unaffected
+(it runs `tsc -p` on each config); only the editor and `tsc -b` on the root would complain.

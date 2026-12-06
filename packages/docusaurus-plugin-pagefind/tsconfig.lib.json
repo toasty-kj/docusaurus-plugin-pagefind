@@ -8,10 +8,6 @@
 		"outDir": "./dist",
 		"rootDir": "./src",
 		"noEmit": false,
-		"composite": true,
-		// Inside dist/ so deleting dist/ also invalidates the incremental state;
-		// kept out of the npm package by the "files" negation in package.json.
-		"tsBuildInfoFile": "./dist/tsconfig.lib.tsbuildinfo",
 		"types": ["@docusaurus/module-type-aliases", "node"]
 	},
 	"include": ["src/**/*"],
