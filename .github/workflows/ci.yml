@@ -7,7 +7,7 @@ on:
     branches: [main]
 
 jobs:
-  ci:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -24,7 +24,7 @@ jobs:
 
       - name: Lint
         run: pnpm exec biome ci .
-      
+
       - name: Typecheck
         run: pnpm typecheck
 
@@ -80,3 +80,16 @@ jobs:
           name: playwright-report-${{ matrix.site }}
           path: e2e/playwright-report/
           retention-days: 7
+
+  # The one required check. Branch protection gates on this job alone, so the
+  # e2e matrix can change (site-canary -> site-v4, dropping site) without
+  # touching the repo settings. always() keeps it from being skipped, which
+  # branch protection would count as passing.
+  ci:
+    if: always()
+    needs: [build, e2e]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fail if any required job did not succeed
+        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: exit 1
