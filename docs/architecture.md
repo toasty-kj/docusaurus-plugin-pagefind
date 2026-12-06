@@ -105,7 +105,28 @@ loads it with `import(/* webpackIgnore: true */ url)` (see below).
 
 ## Build detail
 
-`pnpm build` runs tsc twice — `tsconfig.json` (`module: nodenext`, excludes `src/theme/**`)
-for the plugin, then `tsconfig.theme.json` (esnext/bundler) for the theme — then copies
-`styles.css` into `dist/`. The two tsconfigs exist because the plugin and the theme target
-different module systems; this is also why `pnpm typecheck` does not cover the theme.
+The package's `tsconfig.json` is a solution-style root (`"files": []` plus `references`)
+that owns no files itself. It points at four projects:
+
+- `tsconfig.lib.json` — the plugin (`module: nodenext`, excludes `src/theme/**` and specs)
+- `tsconfig.theme.json` — the theme (esnext/bundler, `jsx`, Docusaurus module aliases)
+- `tsconfig.spec.json` — plugin specs and `vitest.config.ts` (nodenext, type-check only)
+- `tsconfig.theme.spec.json` — theme specs; extends the theme config so they resolve
+  modules exactly as the theme build does (type-check only)
+
+Separate configs exist because the plugin and the theme target different module systems.
+The root exists because tsserver only discovers files named `tsconfig.json`; through the
+references, the IDE resolves every source file to the project that owns it, so editor
+diagnostics match the build. Do not run plain `tsc` against the root: it checks nothing.
+
+`pnpm build` runs `tsc -p tsconfig.lib.json`, then `tsc -p tsconfig.theme.json`, then
+copies `styles.css` into `dist/`. `pnpm typecheck` checks all four projects.
+
+The referenced projects deliberately do not set `composite`. The TypeScript docs say
+referenced projects need it, but in practice tsc does not enforce that for a root that
+owns no files (verified with tsserver, `tsc -p` and `tsc -b` on TypeScript 5.9).
+`composite` would make every build incremental. `tsc -p` then trusts its `.tsbuildinfo`
+and does not notice output files deleted from `dist/`, so it never re-emits them. Without
+`composite`, every build emits all of `dist/`, as it did before the solution root existed.
+If a future TypeScript version starts demanding `composite` here, the build is unaffected
+(it runs `tsc -p` on each config); only the editor and `tsc -b` on the root would complain.
