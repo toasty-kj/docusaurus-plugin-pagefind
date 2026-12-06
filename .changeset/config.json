@@ -7,5 +7,5 @@
 	"access": "public",
 	"baseBranch": "main",
 	"updateInternalDependencies": "patch",
-	"ignore": ["wiki", "@fixtures/site"]
+	"ignore": ["wiki", "@fixtures/site", "@fixtures/site-canary"]
 }

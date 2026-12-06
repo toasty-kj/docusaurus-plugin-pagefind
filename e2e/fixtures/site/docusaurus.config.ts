@@ -1,3 +1,4 @@
+import path from 'node:path'
 import type { Config } from '@docusaurus/types'
 import { getVariant } from '../variants'
 
@@ -13,7 +14,13 @@ const config: Config = {
 		[
 			'classic',
 			{
-				docs: { sidebarPath: './sidebars.ts', routeBasePath: '/' },
+				// Absolute, because Docusaurus resolves relative paths against the
+				// site being built, and site-canary re-exports this config.
+				docs: {
+					path: path.join(__dirname, 'docs'),
+					sidebarPath: path.join(__dirname, 'sidebars.ts'),
+					routeBasePath: '/'
+				},
 				blog: false,
 				theme: {}
 			}
