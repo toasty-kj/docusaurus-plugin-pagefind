@@ -82,9 +82,7 @@ export const fixtureSites = ['site', 'site-canary'] as const
 export type FixtureSite = (typeof fixtureSites)[number]
 
 /** The fixture site selected by FIXTURE_SITE, defaulting to `site`. */
-export function getFixtureSite(
-	name: string | undefined = process.env.FIXTURE_SITE
-): FixtureSite {
+export function getFixtureSite(name = process.env.FIXTURE_SITE): FixtureSite {
 	const site = name ?? 'site'
 	if (!(fixtureSites as readonly string[]).includes(site)) {
 		throw new Error(
