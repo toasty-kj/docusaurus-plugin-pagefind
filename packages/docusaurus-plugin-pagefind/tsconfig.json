@@ -1,15 +1,13 @@
 {
-	"extends": "../../tsconfig.base.json",
-	"compilerOptions": {
-		// nodenext picks the format per file: .ts stays CJS (no "type" field),
-		// .mts is emitted as genuine ESM (pagefindWorker.mts needs this).
-		"module": "nodenext",
-		"moduleResolution": "nodenext",
-		"outDir": "./dist",
-		"rootDir": "./src",
-		"noEmit": false,
-		"types": ["@docusaurus/module-type-aliases", "node"]
-	},
-	"include": ["src/**/*"],
-	"exclude": ["src/**/*.spec.ts", "src/theme/**/*"]
+	// Solution-style root: tsserver only discovers files named tsconfig.json, so
+	// the IDE resolves each source file to the referenced project that owns it.
+	// The references are not composite on purpose: this root owns no files, so
+	// tsc does not require it, and composite would make the build incremental.
+	"files": [],
+	"references": [
+		{ "path": "./tsconfig.lib.json" },
+		{ "path": "./tsconfig.theme.json" },
+		{ "path": "./tsconfig.spec.json" },
+		{ "path": "./tsconfig.theme.spec.json" }
+	]
 }
