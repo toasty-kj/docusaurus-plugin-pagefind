@@ -2,6 +2,7 @@ import { defineConfig, devices } from '@playwright/test'
 import {
 	getFixtureSite,
 	type Variant,
+	variantPort,
 	variants,
 	variantUrl
 } from './fixtures/variants'
@@ -17,7 +18,7 @@ const SITE = `pnpm --filter @fixtures/${getFixtureSite()} exec`
 function serveVariant(variant: Variant): string {
 	return (
 		`FIXTURE_VARIANT=${variant.name} ${SITE} docusaurus serve ` +
-		`--dir build/${variant.name} --port ${variant.port} --no-open`
+		`--dir build/${variant.name} --port ${variantPort(variant)} --no-open`
 	)
 }
 

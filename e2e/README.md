@@ -53,6 +53,10 @@ Current variants:
 - `non-root-baseurl` — `baseUrl: '/fixture-base/'`, port 3101
 - `options-combined` — `baseUrl: '/'`, port 3102, all five plugin options set
 
+Ports are for `site`; `site-canary` serves the same variants on 3200–3202
+(`variantPort`), so a server left running for one site is never reused for the
+other.
+
 ## Fixture sites: one per Docusaurus version
 
 The variant matrix runs once per fixture site. Each site is its own workspace
@@ -84,9 +88,16 @@ The canary is pinned and bumped by hand (Dependabot ignores `@docusaurus/*`
 
 ### After the v4 release
 
-Rename `site-canary` to `site-v4` and replace the pin with `^4.0.0` — the
-build script, Playwright config and CI matrix need only the new name. When v3
-support ends ([#125][drop-v3]), drop `site` from the matrix.
+Rename `site-canary` to `site-v4` and replace the pin with `^4.0.0`. The name
+appears in:
+
+- the directory and the `name` in its `package.json` (`@fixtures/site-v4`)
+- `fixtureSites` in `fixtures/variants.ts`
+- the `test:e2e:canary` script in the root `package.json`
+- the `ignore` list in `.changeset/config.json`
+- the `e2e` matrix in `.github/workflows/ci.yml`
+
+When v3 support ends ([#125][drop-v3]), drop `site` from the matrix.
 
 [drop-v3]: https://github.com/toasty-kj/docusaurus-plugin-pagefind/issues/125
 

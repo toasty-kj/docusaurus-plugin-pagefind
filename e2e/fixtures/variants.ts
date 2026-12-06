@@ -11,7 +11,7 @@ export type Tier = 'shared' | 'no-options' | 'options'
 export interface Variant {
 	name: string
 	baseUrl: string
-	/** Port the variant's docusaurus serve listens on during e2e runs. */
+	/** Port the variant's docusaurus serve listens on for `site`; see variantPort. */
 	port: number
 	pluginOptions: PluginOptions
 	tiers: Tier[]
@@ -47,9 +47,19 @@ export const variants: Variant[] = [
 	}
 ]
 
+/**
+ * Port a variant is served on for the selected fixture site. Each site gets
+ * its own range (site: 3100+, site-canary: 3200+), because outside CI
+ * Playwright reuses any server already listening on a variant's URL, so a
+ * shared port would run one site's specs against the other site's build.
+ */
+export function variantPort(variant: Variant): number {
+	return variant.port + fixtureSites.indexOf(getFixtureSite()) * 100
+}
+
 /** Origin + baseUrl a variant is reachable at during e2e runs. */
 export function variantUrl(variant: Variant): string {
-	return `http://localhost:${variant.port}${variant.baseUrl}`
+	return `http://localhost:${variantPort(variant)}${variant.baseUrl}`
 }
 
 export function getVariant(name: string | undefined): Variant {
