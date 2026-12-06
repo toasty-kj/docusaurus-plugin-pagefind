@@ -14,7 +14,11 @@ pnpm test:e2e:ui     # same, in Playwright UI mode
 ```
 
 Both go through `pnpm e2e:prepare`, which builds the plugin and then builds
-every fixture variant into `e2e/.builds/<variant>` (gitignored).
+every fixture variant into `e2e/fixtures/site/build/<variant>` (gitignored).
+The output stays inside the fixture site package, whose `package.json` declares
+no `"type"`: Docusaurus v4 `require()`s the CommonJS SSR chunks in
+`<outDir>/__server`, and anywhere else under `e2e/` Node would load them as ESM
+because of `e2e/package.json`'s `"type": "module"`.
 
 ## Layout
 

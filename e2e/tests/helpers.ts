@@ -17,7 +17,7 @@ export async function readPagefindEntry(
 ): Promise<PagefindEntry> {
 	const entryPath = path.resolve(
 		import.meta.dirname,
-		'../.builds',
+		'../fixtures/site/build',
 		variantName,
 		'pagefind/pagefind-entry.json'
 	)

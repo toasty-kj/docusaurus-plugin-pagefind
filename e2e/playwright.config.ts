@@ -3,7 +3,7 @@ import { type Variant, variants, variantUrl } from './fixtures/variants'
 
 const SITE = 'pnpm --filter @fixtures/site exec'
 
-// Variants are prebuilt into e2e/.builds/<name> by scripts/build-fixtures.mts
+// Variants are prebuilt into e2e/fixtures/site/build/<name> by scripts/build-fixtures.mts
 // (run via `pnpm test:e2e`) — building here would race, because webServers
 // start in parallel and share the fixture site's .docusaurus dir. Each
 // webServer only serves its prebuilt output with docusaurus serve (correct
@@ -12,7 +12,7 @@ const SITE = 'pnpm --filter @fixtures/site exec'
 function serveVariant(variant: Variant): string {
 	return (
 		`FIXTURE_VARIANT=${variant.name} ${SITE} docusaurus serve ` +
-		`--dir ../../.builds/${variant.name} --port ${variant.port} --no-open`
+		`--dir build/${variant.name} --port ${variant.port} --no-open`
 	)
 }
 
