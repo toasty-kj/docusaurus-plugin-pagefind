@@ -6,3 +6,15 @@ packages:
 allowBuilds:
   esbuild: true
   core-js: false
+
+# Supply-chain cooldown: refuse to resolve any version (direct or transitive)
+# published less than 7 days ago, matching Dependabot's `cooldown` so a bump
+# and the sub-dependencies it pulls in age the same way. Compromised releases
+# are usually detected and unpublished within hours to days.
+#
+# Strict mode stays off on purpose: when nothing in the requested range is old
+# enough (e.g. a Dependabot security update pinning a same-day patch), pnpm
+# falls back instead of failing. That fallback only triggers when a fresh
+# version is explicitly required; routine resolution still picks the older one.
+minimumReleaseAge: 10080
+minimumReleaseAgeStrict: false
