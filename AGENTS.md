@@ -53,7 +53,8 @@ pnpm exec biome check --write
 ```
 
 The package `tsconfig.json` is a solution-style root that only references
-`tsconfig.lib.json`, `tsconfig.theme.json` and `tsconfig.spec.json`; never point plain
+`tsconfig.lib.json`, `tsconfig.theme.json`, `tsconfig.spec.json` and
+`tsconfig.theme.spec.json`; never point plain
 `tsc` at it (it checks nothing). See `docs/architecture.md`.
 
 ## Release Process

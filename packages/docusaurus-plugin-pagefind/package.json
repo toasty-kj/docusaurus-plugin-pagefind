@@ -28,11 +28,11 @@
 		"src/theme"
 	],
 	"scripts": {
-		"build": "tsc -p tsconfig.lib.json && tsc -p tsconfig.theme.json && cp src/theme/SearchBar/styles.css dist/theme/SearchBar/styles.css",
+		"build": "rm -rf dist && tsc -p tsconfig.lib.json && tsc -p tsconfig.theme.json && cp src/theme/SearchBar/styles.css dist/theme/SearchBar/styles.css",
 		"prepublishOnly": "cp ../../README.md ./README.md && cp ../../LICENSE ./LICENSE",
 		"test": "vitest run",
 		"test:watch": "vitest",
-		"typecheck": "tsc -p tsconfig.lib.json --noEmit && tsc -p tsconfig.theme.json --noEmit && tsc -p tsconfig.spec.json"
+		"typecheck": "tsc -p tsconfig.lib.json --noEmit && tsc -p tsconfig.theme.json --noEmit && tsc -p tsconfig.spec.json && tsc -p tsconfig.theme.spec.json"
 	},
 	"dependencies": {
 		"@docsearch/css": "^3.9.0",

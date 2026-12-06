@@ -6,5 +6,6 @@
 		"noEmit": true,
 		"types": ["@docusaurus/module-type-aliases", "node"]
 	},
-	"include": ["src/**/*.spec.ts"]
+	"include": ["src/**/*.spec.ts", "vitest.config.ts"],
+	"exclude": ["src/theme/**/*"]
 }

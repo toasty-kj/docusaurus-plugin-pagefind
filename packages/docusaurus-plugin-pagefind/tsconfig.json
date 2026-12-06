@@ -5,6 +5,7 @@
 	"references": [
 		{ "path": "./tsconfig.lib.json" },
 		{ "path": "./tsconfig.theme.json" },
-		{ "path": "./tsconfig.spec.json" }
+		{ "path": "./tsconfig.spec.json" },
+		{ "path": "./tsconfig.theme.spec.json" }
 	]
 }
