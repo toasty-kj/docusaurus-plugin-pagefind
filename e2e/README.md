@@ -28,8 +28,8 @@ because of `e2e/package.json`'s `"type": "module"`.
 | Path                             | Role                                                       |
 | -------------------------------- | ---------------------------------------------------------- |
 | `fixtures/variants.ts`           | Single source of truth for the variant matrix               |
-| `fixtures/site/`                 | The Docusaurus site under test (`@fixtures/site`); owns the docs and config |
-| `fixtures/site-canary/`          | The same site on a pinned Docusaurus canary (`@fixtures/site-canary`) |
+| `fixtures/site/`                 | The site under test (`@fixtures/site`); owns docs + config  |
+| `fixtures/site-canary/`          | The same site on a pinned Docusaurus canary                 |
 | `scripts/build-fixtures.mts`     | Builds each variant sequentially, before Playwright starts  |
 | `playwright.config.ts`           | Derives projects + webServers from `variants.ts`            |
 | `tests/helpers.ts`               | Shared search helpers (not a spec — no project matches it)  |
@@ -64,9 +64,9 @@ package because one `package.json` can hold only one Docusaurus version:
 
 They differ only in `package.json`: `site-canary/docusaurus.config.ts`
 re-exports `site`'s config, which points at its docs and sidebars with
-absolute paths, so a spec means the same thing on both. `FIXTURE_SITE` selects the site for the build script,
-`playwright.config.ts` and `tests/helpers.ts`; CI runs one job per site, and
-both are required checks.
+absolute paths, so a spec means the same thing on both. `FIXTURE_SITE`
+selects the site for the build script, `playwright.config.ts` and
+`tests/helpers.ts`. CI runs one job per site.
 
 ### Bumping the canary
 
@@ -86,8 +86,9 @@ The canary is pinned and bumped by hand (Dependabot ignores `@docusaurus/*`
 
 Rename `site-canary` to `site-v4` and replace the pin with `^4.0.0` — the
 build script, Playwright config and CI matrix need only the new name. When v3
-support ends
-([#125](https://github.com/toasty-kj/docusaurus-plugin-pagefind/issues/125)), drop `site` from the matrix.
+support ends ([#125][drop-v3]), drop `site` from the matrix.
+
+[drop-v3]: https://github.com/toasty-kj/docusaurus-plugin-pagefind/issues/125
 
 ## Why builds are serialized outside Playwright
 

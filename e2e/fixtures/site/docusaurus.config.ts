@@ -3,6 +3,7 @@ import type { Config } from '@docusaurus/types'
 import { getVariant } from '../variants'
 
 const variant = getVariant(process.env.FIXTURE_VARIANT)
+
 const config: Config = {
 	title: 'pagefind e2e fixture',
 	url: 'https://example.com',
