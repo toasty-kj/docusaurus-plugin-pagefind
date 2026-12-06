@@ -51,6 +51,20 @@ export default {
 }
 ```
 
+### Trying search locally
+
+The search index is generated after the build (`postBuild`), so **search does
+not work in the dev server** (`docusaurus start`) — the search modal opens but
+returns no results. To try search locally, build the site and serve the output:
+
+```bash
+pnpm docusaurus build
+pnpm docusaurus serve
+```
+
+`docusaurus serve` serves the `build/` directory, including the generated
+`build/pagefind/` index. Any static file server pointed at `build/` works too.
+
 ## Options
 
 | Option | Type | Default | Description |
