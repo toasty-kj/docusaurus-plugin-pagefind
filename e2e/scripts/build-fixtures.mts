@@ -8,12 +8,18 @@ import { variants } from '../fixtures/variants.ts'
 // globalSetup and in parallel, and concurrent `docusaurus build` runs of the
 // same site dir race on the shared .docusaurus/ dir and webpack cache. The
 // webServer entries in playwright.config.ts only serve the output built here.
+//
+// Output goes to the fixture site's own build/ dir, whose nearest
+// package.json declares no "type": Docusaurus v4 require()s the CommonJS SSR
+// chunks it writes to <outDir>/__server, and anywhere else under e2e/ Node
+// would load them as ESM (e2e/package.json is "type": "module"), so every
+// page would render the error fallback.
 const repoRoot = path.resolve(import.meta.dirname, '../..')
 
 for (const variant of variants) {
 	console.log(`[build-fixtures] building variant: ${variant.name}`)
 	execSync(
-		`pnpm --filter @fixtures/site exec docusaurus build --out-dir ../../.builds/${variant.name}`,
+		`pnpm --filter @fixtures/site exec docusaurus build --out-dir build/${variant.name}`,
 		{
 			stdio: 'inherit',
 			cwd: repoRoot,
