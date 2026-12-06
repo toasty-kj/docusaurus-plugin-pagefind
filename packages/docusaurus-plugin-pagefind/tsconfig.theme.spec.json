@@ -4,6 +4,6 @@
 	"compilerOptions": {
 		"noEmit": true
 	},
-	"include": ["src/theme/**/*.spec.ts"],
+	"include": ["src/theme/**/*.spec.ts", "types/**/*.d.ts"],
 	"exclude": []
 }
