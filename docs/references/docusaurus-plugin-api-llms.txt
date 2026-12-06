@@ -24,18 +24,19 @@ Props (subset this plugin reads):
 
 ## configureWebpack(config, isServer, utils, content) => object
 
-Return value is merged into the webpack config via webpack-merge. This plugin
-returns an `externals` entry so the runtime asset `/pagefind/pagefind.js` is not
-bundled (it is generated at build time, not resolvable at compile time). See
-docs/architecture.md "webpack externals" for why the /* webpackIgnore */ comment
-is not reliable here.
-  config: current webpack config (client or server)
+Return value is merged into the bundler config (webpack, or Rspack on Docusaurus
+v4) via webpack-merge. This plugin returns `{}` for the client and, for the
+server, only an `ignoreWarnings` entry that silences Docusaurus v3's "Critical
+dependency" warning for `PagefindClient.js` (see docs/architecture.md "Loading
+pagefind.js"). It must not put anything baseUrl-dependent into the bundler
+config: Rspack's persistent cache ignores `baseUrl`. Remove the hook when v3
+support is dropped (#125).
+  config: current bundler config (client or server)
   isServer: boolean        // server build = true
   utils: { getStyleLoaders(), getJSLoader() }
   content: plugin content
-NOTE: Docusaurus may change this signature to
-`configureWebpack({ config, isServer, utils, content })` (single object). The
-current impl ignores all params, so it won't break — update when that ships.
+NOTE: Docusaurus v4 kept this positional signature. A params-object
+`configureBundler({...})` is only an optional upstream idea; nothing ships yet.
 
 ## getThemePath() => string
 
