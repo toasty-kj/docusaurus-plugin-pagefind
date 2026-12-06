@@ -62,3 +62,24 @@ export function getVariant(name: string | undefined): Variant {
 	}
 	return variant
 }
+
+/**
+ * Fixture site packages under `e2e/fixtures/`, one per Docusaurus version
+ * under test. They share docs and config (`site/createFixtureConfig.ts`) and
+ * differ only in the Docusaurus version their package.json pins.
+ */
+export const fixtureSites = ['site', 'site-canary'] as const
+export type FixtureSite = (typeof fixtureSites)[number]
+
+/** The fixture site selected by FIXTURE_SITE, defaulting to `site`. */
+export function getFixtureSite(
+	name: string | undefined = process.env.FIXTURE_SITE
+): FixtureSite {
+	const site = name ?? 'site'
+	if (!(fixtureSites as readonly string[]).includes(site)) {
+		throw new Error(
+			`Unknown FIXTURE_SITE: ${site}. Known: ${fixtureSites.join(', ')}`
+		)
+	}
+	return site as FixtureSite
+}

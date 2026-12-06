@@ -35,6 +35,12 @@ updates:
       # engines.node pins Node 22.x, so the types have to stay on that major.
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
+      # e2e/fixtures/site-canary pins a Docusaurus canary on purpose and is
+      # bumped by hand (see e2e/README.md). Canaries ship almost daily, and a
+      # canary bump folded into the production-dependencies group would let an
+      # upstream break block unrelated updates. Stable 4.x is still offered.
+      - dependency-name: "@docusaurus/*"
+        versions: [">=4.0.0-0 <4.0.0"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
