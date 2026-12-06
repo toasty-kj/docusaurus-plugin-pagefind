@@ -24,11 +24,8 @@ updates:
     # move in one PR, one lockfile, one CI run, one changeset. Majors stay
     # outside the groups on purpose: they need real work, not a rubber stamp.
     groups:
-      # First, so it wins over the groups below. Docusaurus moves in its own
-      # PR: e2e/fixtures/site-canary pins a 4.0.0 canary, and this group keeps
-      # a canary that breaks e2e (site-canary) from blocking unrelated
-      # updates. The cooldown above also keeps the picked canary at least 7
-      # days old, as minimumReleaseAge in pnpm-workspace.yaml requires.
+      # Listed first: Dependabot puts a dependency in the first group it matches.
+      # Keeps a site-canary bump that breaks e2e from holding back other updates.
       docusaurus:
         patterns: ["@docusaurus/*"]
         update-types: ["minor", "patch"]
