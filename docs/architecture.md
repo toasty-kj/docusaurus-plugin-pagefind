@@ -109,8 +109,7 @@ The package's `tsconfig.json` is a solution-style root (`"files": []` plus `refe
 that owns no files itself. It points at four projects:
 
 - `tsconfig.lib.json` — the plugin (`module: nodenext`, excludes `src/theme/**` and specs)
-- `tsconfig.theme.json` — the theme (esnext/bundler, `jsx`, Docusaurus module aliases), plus
-  ambient declarations in `types/` (outside `src/theme`, so they are not published)
+- `tsconfig.theme.json` — the theme (esnext/bundler, `jsx`, Docusaurus module aliases)
 - `tsconfig.spec.json` — plugin specs and `vitest.config.ts` (nodenext, type-check only)
 - `tsconfig.theme.spec.json` — theme specs; extends the theme config so they resolve
   modules exactly as the theme build does (type-check only)
@@ -119,11 +118,6 @@ Separate configs exist because the plugin and the theme target different module 
 The root exists because tsserver only discovers files named `tsconfig.json`; through the
 references, the IDE resolves every source file to the project that owns it, so editor
 diagnostics match the build. Do not run plain `tsc` against the root: it checks nothing.
-
-All projects extend `tsconfig.base.json`, which enables `strict`. The theme relies on it
-to catch untyped imports: without `noImplicitAny`, a package with no declarations (such as
-`@docsearch/react/modal`, or `react` before `@types/react` was a devDependency) silently
-becomes `any`.
 
 `pnpm build` runs `tsc -p tsconfig.lib.json`, then `tsc -p tsconfig.theme.json`, then
 copies `styles.css` into `dist/`. `pnpm typecheck` checks all four projects.

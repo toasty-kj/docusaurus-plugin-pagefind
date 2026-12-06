@@ -19,7 +19,6 @@ packages/docusaurus-plugin-pagefind/   # Publishable npm package
       PagefindClient.ts                # Wraps Pagefind API in Algolia-compatible shape
       transformHits.ts                 # Maps Pagefind results to DocSearch hit objects
       styles.css                       # Modal and hit row styles (light/dark CSS vars)
-  types/                               # Ambient declarations for the theme build (not published)
   dist/                                # tsc output — gitignored, included in npm package
 
 apps/wiki/                             # Demo and documentation Docusaurus site

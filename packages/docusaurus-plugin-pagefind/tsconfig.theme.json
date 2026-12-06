@@ -8,6 +8,6 @@
 		"moduleResolution": "bundler",
 		"types": ["@docusaurus/module-type-aliases"]
 	},
-	"include": ["src/theme/**/*", "types/**/*.d.ts"],
+	"include": ["src/theme/**/*"],
 	"exclude": ["src/theme/**/*.spec.ts"]
 }
