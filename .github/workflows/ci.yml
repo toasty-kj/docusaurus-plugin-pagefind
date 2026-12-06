@@ -24,6 +24,9 @@ jobs:
 
       - name: Lint
         run: pnpm exec biome ci .
+      
+      - name: Typecheck
+        run: pnpm typecheck
 
       - name: Build plugin
         run: pnpm build
