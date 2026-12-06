@@ -28,7 +28,7 @@ because of `e2e/package.json`'s `"type": "module"`.
 | Path                             | Role                                                       |
 | -------------------------------- | ---------------------------------------------------------- |
 | `fixtures/variants.ts`           | Single source of truth for the variant matrix               |
-| `fixtures/site/`                 | The Docusaurus site under test (`@fixtures/site`); owns the docs and `createFixtureConfig.ts` |
+| `fixtures/site/`                 | The Docusaurus site under test (`@fixtures/site`); owns the docs and config |
 | `fixtures/site-canary/`          | The same site on a pinned Docusaurus canary (`@fixtures/site-canary`) |
 | `scripts/build-fixtures.mts`     | Builds each variant sequentially, before Playwright starts  |
 | `playwright.config.ts`           | Derives projects + webServers from `variants.ts`            |
@@ -62,9 +62,9 @@ package because one `package.json` can hold only one Docusaurus version:
 - `site-canary` — an exact `4.0.0-canary-*` version, so v4 breakage shows up
   on the PR that causes it rather than after the v4 release
 
-They differ only in `package.json`. Both build the docs, sidebars and config
-owned by `site/` through `createFixtureConfig()`, so a spec means the same
-thing on both. `FIXTURE_SITE` selects the site for the build script,
+They differ only in `package.json`: `site-canary/docusaurus.config.ts`
+re-exports `site`'s config, which points at its docs and sidebars with
+absolute paths, so a spec means the same thing on both. `FIXTURE_SITE` selects the site for the build script,
 `playwright.config.ts` and `tests/helpers.ts`; CI runs one job per site, and
 both are required checks.
 
