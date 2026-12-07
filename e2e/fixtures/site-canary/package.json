@@ -9,8 +9,8 @@
 		"@docusaurus/core": "4.0.0-canary-7150",
 		"@docusaurus/preset-classic": "4.0.0-canary-7150",
 		"docusaurus-plugin-pagefind": "workspace:*",
-		"react": "^19.3.0",
-		"react-dom": "^19.3.0"
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1"
 	},
 	"devDependencies": {
 		"pagefind": "^1.5.2"
