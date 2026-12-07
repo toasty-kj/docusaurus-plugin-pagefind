@@ -1,5 +1,18 @@
 # docusaurus-plugin-pagefind
 
+## 0.4.0
+
+### Minor Changes
+
+- 2d93cc8: Build the `pagefind.js` URL at runtime from `baseUrl` (`useBaseUrl`) and load it with `import(/* webpackIgnore: true */ url)`, instead of baking it into the bundle through webpack externals. On Docusaurus v4, Rspack caches the externals resolution without `baseUrl` in its cache key, so rebuilding with a different `baseUrl` from an unchanged config file (for example `baseUrl` read from an environment variable) shipped a stale URL and broke search.
+
+  **Breaking for swizzled (ejected) `SearchBar` components:** re-eject or update both files. `createPagefindSearch` now takes the `pagefind.js` URL — pass `useBaseUrl('/pagefind/pagefind.js')` — and the ejected `PagefindClient` must accept that URL and load it with `import(/* webpackIgnore: true */ url)`, since the externals rewrite of the literal `/pagefind/pagefind.js` import is gone. Re-swizzling `SearchBar` gets both, but overwrites your ejected files: save your customizations first and reapply them afterward.
+
+### Patch Changes
+
+- 3410981: Keep the search modal on the site's Infima colors in dark mode. `@docsearch/css` declares `--docsearch-text-color` on `html[data-theme=dark]`, which outranked the plugin's `:root` override, so dark-mode text used DocSearch's `#f5f6f7` instead of `--ifm-font-color-base`. The `--docsearch-primary-color` and `--docsearch-text-color` overrides are now `!important`, which also keeps them winning when Docusaurus v4 polyfills CSS cascade layers into id-level specificity.
+- 91cbe09: Import `DocSearchModal` statically from `@docsearch/react` instead of lazy-loading `@docsearch/react/modal`. That subpath only re-exports the main entry, which the search bar already imports, so the "lazy" chunk was a 145-byte shim and opening the modal waited on an extra request for nothing. The modal now opens synchronously, and the client bundle is slightly smaller.
+
 ## 0.3.0
 
 ### Minor Changes
