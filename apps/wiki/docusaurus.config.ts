@@ -30,6 +30,22 @@ const config: Config = {
 	],
 
 	themeConfig: {
+		metadata: [
+			{
+				name: 'google-site-verification',
+				content: 'Wr5UbBgO2lhal-EPOYuxn88gWdpceC7122NSgRmAsZU'
+			},
+			{
+				name: 'description',
+				content:
+					'docusaurus-plugin-pagefind: fast, offline full-text search for Docusaurus sites powered by Pagefind, with a DocSearch-style search modal.'
+			},
+			{
+				name: 'keywords',
+				content:
+					'docusaurus, pagefind, docusaurus plugin, search, offline search, static search, docsearch'
+			}
+		],
 		navbar: {
 			title: 'docusaurus-plugin-pagefind',
 			items: [
