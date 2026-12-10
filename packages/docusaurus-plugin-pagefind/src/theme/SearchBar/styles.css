@@ -12,6 +12,10 @@
 	--docsearch-text-color: var(--ifm-font-color-base) !important;
 }
 
+:root {
+	--pagefind-mark: var(--ifm-color-primary);
+}
+
 /* ===== Navbar button ===== */
 /* @docsearch/css bakes in a 16px left margin meant for standalone search
    pages; Docusaurus's navbarSearchContainer already provides consistent
@@ -52,7 +56,6 @@
 	--pagefind-excerpt: #71717a;
 	--pagefind-breadcrumb: #a1a1aa;
 	--pagefind-mark-bg: transparent;
-	--pagefind-mark: #0d9488;
 	--pagefind-empty: #71717a;
 	--pagefind-empty-title: #3f3f46;
 	--pagefind-scrollbar: rgba(0, 0, 0, 0.12);
@@ -80,7 +83,6 @@
 	--pagefind-excerpt: #71717a;
 	--pagefind-breadcrumb: #737373;
 	--pagefind-mark-bg: transparent;
-	--pagefind-mark: #2dd4bf;
 	--pagefind-empty: #a3a3a3;
 	--pagefind-empty-title: #d4d4d4;
 	--pagefind-scrollbar: rgba(255, 255, 255, 0.08);
