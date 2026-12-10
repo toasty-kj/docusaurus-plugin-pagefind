@@ -1,6 +1,6 @@
 {
 	"name": "docusaurus-plugin-pagefind",
-	"version": "0.3.0",
+	"version": "0.4.0",
 	"description": "Pagefind search plugin for Docusaurus with DocSearch UI",
 	"keywords": [
 		"docusaurus",
@@ -27,10 +27,11 @@
 		"src/theme"
 	],
 	"scripts": {
-		"build": "tsc -p tsconfig.json && tsc -p tsconfig.theme.json && cp src/theme/SearchBar/styles.css dist/theme/SearchBar/styles.css",
+		"build": "tsc -p tsconfig.lib.json && tsc -p tsconfig.theme.json && cp src/theme/SearchBar/styles.css dist/theme/SearchBar/styles.css",
 		"prepublishOnly": "cp ../../README.md ./README.md && cp ../../LICENSE ./LICENSE",
 		"test": "vitest run",
-		"test:watch": "vitest"
+		"test:watch": "vitest",
+		"typecheck": "tsc -p tsconfig.lib.json --noEmit && tsc -p tsconfig.theme.json --noEmit && tsc -p tsconfig.spec.json && tsc -p tsconfig.theme.spec.json"
 	},
 	"dependencies": {
 		"@docsearch/css": "^3.9.0",
@@ -48,6 +49,8 @@
 		"@docusaurus/tsconfig": "^3.10.2",
 		"@docusaurus/types": "^3.10.2",
 		"@types/node": "^24.19.2",
+		"@types/react": "^19.2.17",
+		"@types/react-dom": "^19.3.0",
 		"pagefind": "^1.5.2",
 		"typescript": "^5.9.3",
 		"vitest": "^5.0.5"

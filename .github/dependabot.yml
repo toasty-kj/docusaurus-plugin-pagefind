@@ -24,6 +24,11 @@ updates:
     # move in one PR, one lockfile, one CI run, one changeset. Majors stay
     # outside the groups on purpose: they need real work, not a rubber stamp.
     groups:
+      # Listed first: Dependabot puts a dependency in the first group it matches.
+      # Keeps a site-canary bump that breaks e2e from holding back other updates.
+      docusaurus:
+        patterns: ["@docusaurus/*"]
+        update-types: ["minor", "patch"]
       dev-dependencies:
         dependency-type: "development"
         update-types: ["minor", "patch"]

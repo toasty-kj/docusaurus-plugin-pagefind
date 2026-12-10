@@ -4,9 +4,12 @@
  * Colors follow Docusaurus light/dark theme.
  */
 
+/* @docsearch/css declares these too, on more specific selectors: always on
+   html[data-theme=dark], and on every rule when Docusaurus polyfills CSS
+   cascade layers into id-level specificity. !important wins either way. */
 :root {
-	--docsearch-primary-color: var(--ifm-color-primary);
-	--docsearch-text-color: var(--ifm-font-color-base);
+	--docsearch-primary-color: var(--ifm-color-primary) !important;
+	--docsearch-text-color: var(--ifm-font-color-base) !important;
 }
 
 /* ===== Navbar button ===== */

@@ -14,7 +14,6 @@ packages/docusaurus-plugin-pagefind/   # Publishable npm package
     pagefindWorker.mts                 # Child-process entry point for indexing (plain Node, real ESM)
     runPagefind.ts                     # Runs the Pagefind Node API (createIndex/addHTMLFile per file/writeFiles)
     breadcrumbMeta.ts                  # Injects data-pagefind-meta="breadcrumb:…" from the Docusaurus breadcrumbs
-    pagefindUrl.ts                     # Builds the baseUrl-aware pagefind.js URL
     theme/SearchBar/
       index.tsx                        # SearchBar React component (swizzleable)
       PagefindClient.ts                # Wraps Pagefind API in Algolia-compatible shape
@@ -29,7 +28,7 @@ e2e/                                   # Playwright E2E suite: variant matrix + 
 ## Architecture & Key Constraints
 
 The build-time/client-side split and the non-obvious invariants — theme path
-semantics, webpack externals, the ESM-only pagefind worker, `@docusaurus/utils`
+semantics, how pagefind.js is loaded, the ESM-only pagefind worker, `@docusaurus/utils`
 avoidance, and the two-tsconfig build — live in
 [`docs/architecture.md`](./docs/architecture.md). **Read it before changing the
 plugin entry point (`index.ts`), the indexing worker, or the theme.**
@@ -40,7 +39,7 @@ plugin entry point (`index.ts`), the indexing worker, or the theme.**
 pnpm install               # Install all workspace dependencies
 pnpm build                 # Compile plugin (tsc → dist/)
 pnpm test                  # Run Vitest unit tests
-pnpm typecheck             # tsc --noEmit (plugin only; skips src/theme/**)
+pnpm typecheck             # tsc --noEmit over plugin, theme and spec projects
 pnpm dev:wiki              # Build plugin then serve wiki at localhost:3000
 pnpm build:wiki            # Full wiki build (runs pagefind postBuild)
 
@@ -52,9 +51,10 @@ pnpm --filter docusaurus-plugin-pagefind exec vitest run -t "resolveOptions"
 pnpm exec biome check --write
 ```
 
-`pnpm typecheck` does not cover `src/theme/**` (the theme compiles under a separate
-tsconfig with different module resolution) — verify theme changes with `pnpm build`,
-not typecheck alone.
+The package `tsconfig.json` is a solution-style root that only references
+`tsconfig.lib.json`, `tsconfig.theme.json`, `tsconfig.spec.json` and
+`tsconfig.theme.spec.json`; never point plain
+`tsc` at it (it checks nothing). See `docs/architecture.md`.
 
 ## Release Process
 

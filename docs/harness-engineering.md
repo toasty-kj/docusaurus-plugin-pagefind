@@ -72,8 +72,7 @@ Already mechanical in this repo:
   silently dropped; `runPagefind` takes an injectable `load` so tests never touch
   the real ESM package.
 - **Typecheck + build** are the objective gates (`pnpm typecheck`, `pnpm build`);
-  note typecheck deliberately skips `src/theme/**`, so theme changes are verified
-  by build.
+  typecheck covers the plugin, the theme, and the spec files.
 
 The rule of thumb: if you find yourself repeating a correction in reviews,
 that's a signal to move it from prose into a lint rule or a test.

@@ -1,6 +1,7 @@
 import { promises as fs } from 'node:fs'
 import path from 'node:path'
 import { expect, type Locator, type Page } from '@playwright/test'
+import { getFixtureSite } from '../fixtures/variants'
 
 const SEARCH_TIMEOUT = 15_000
 
@@ -17,7 +18,9 @@ export async function readPagefindEntry(
 ): Promise<PagefindEntry> {
 	const entryPath = path.resolve(
 		import.meta.dirname,
-		'../.builds',
+		'../fixtures',
+		getFixtureSite(),
+		'build',
 		variantName,
 		'pagefind/pagefind-entry.json'
 	)

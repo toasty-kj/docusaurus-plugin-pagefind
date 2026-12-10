@@ -33,7 +33,7 @@ This repo follows a trunk-based model with [Changesets](https://github.com/chang
 > changeset. For a change that touches the package but intentionally needs no
 > release (test-only changes, internal refactors), record that explicitly with
 > `pnpm changeset --empty`. Docs/CI-only changes and the unpublished `wiki` /
-> `@fixtures/site` workspaces never require one.
+> `@fixtures/*` workspaces never require one.
 
 ## Running Tests
 

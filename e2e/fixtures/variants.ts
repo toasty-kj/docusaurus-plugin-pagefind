@@ -11,7 +11,7 @@ export type Tier = 'shared' | 'no-options' | 'options'
 export interface Variant {
 	name: string
 	baseUrl: string
-	/** Port the variant's docusaurus serve listens on during e2e runs. */
+	/** Port the variant's docusaurus serve listens on for `site`; see variantPort. */
 	port: number
 	pluginOptions: PluginOptions
 	tiers: Tier[]
@@ -47,9 +47,19 @@ export const variants: Variant[] = [
 	}
 ]
 
+/**
+ * Port a variant is served on for the selected fixture site. Each site gets
+ * its own range (site: 3100+, site-canary: 3200+), because outside CI
+ * Playwright reuses any server already listening on a variant's URL, so a
+ * shared port would run one site's specs against the other site's build.
+ */
+export function variantPort(variant: Variant): number {
+	return variant.port + fixtureSites.indexOf(getFixtureSite()) * 100
+}
+
 /** Origin + baseUrl a variant is reachable at during e2e runs. */
 export function variantUrl(variant: Variant): string {
-	return `http://localhost:${variant.port}${variant.baseUrl}`
+	return `http://localhost:${variantPort(variant)}${variant.baseUrl}`
 }
 
 export function getVariant(name: string | undefined): Variant {
@@ -61,4 +71,23 @@ export function getVariant(name: string | undefined): Variant {
 		)
 	}
 	return variant
+}
+
+/**
+ * Fixture site packages under `e2e/fixtures/`, one per Docusaurus version
+ * under test. `site-canary` re-exports `site`'s config, so they differ only
+ * in the Docusaurus version their package.json pins.
+ */
+export const fixtureSites = ['site', 'site-canary'] as const
+export type FixtureSite = (typeof fixtureSites)[number]
+
+/** The fixture site selected by FIXTURE_SITE, defaulting to `site`. */
+export function getFixtureSite(name = process.env.FIXTURE_SITE): FixtureSite {
+	const site = name ?? 'site'
+	if (!(fixtureSites as readonly string[]).includes(site)) {
+		throw new Error(
+			`Unknown FIXTURE_SITE: ${site}. Known: ${fixtureSites.join(', ')}`
+		)
+	}
+	return site as FixtureSite
 }

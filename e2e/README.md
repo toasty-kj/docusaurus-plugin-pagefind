@@ -9,19 +9,27 @@ built, served site.
 ## Running
 
 ```sh
-pnpm test:e2e        # build fixtures, then run headless
-pnpm test:e2e:ui     # same, in Playwright UI mode
+pnpm test:e2e         # build fixtures, then run headless
+pnpm test:e2e:ui      # same, in Playwright UI mode
+pnpm test:e2e:canary  # the same suite against the Docusaurus canary (Node 26.13+)
 ```
 
-Both go through `pnpm e2e:prepare`, which builds the plugin and then builds
-every fixture variant into `e2e/.builds/<variant>` (gitignored).
+All go through `pnpm e2e:prepare`, which builds the plugin and then builds
+every fixture variant into `e2e/fixtures/<site>/build/<variant>` (gitignored),
+where `<site>` is `FIXTURE_SITE` (default `site`; see
+[Fixture sites](#fixture-sites-one-per-docusaurus-version)).
+The output stays inside the fixture site package, whose `package.json` declares
+no `"type"`: Docusaurus v4 `require()`s the CommonJS SSR chunks in
+`<outDir>/__server`, and anywhere else under `e2e/` Node would load them as ESM
+because of `e2e/package.json`'s `"type": "module"`.
 
 ## Layout
 
 | Path                             | Role                                                       |
 | -------------------------------- | ---------------------------------------------------------- |
 | `fixtures/variants.ts`           | Single source of truth for the variant matrix               |
-| `fixtures/site/`                 | The Docusaurus site under test (`@fixtures/site`)           |
+| `fixtures/site/`                 | The site under test (`@fixtures/site`); owns docs + config  |
+| `fixtures/site-canary/`          | The same site on a pinned Docusaurus canary                 |
 | `scripts/build-fixtures.mts`     | Builds each variant sequentially, before Playwright starts  |
 | `playwright.config.ts`           | Derives projects + webServers from `variants.ts`            |
 | `tests/helpers.ts`               | Shared search helpers (not a spec — no project matches it)  |
@@ -44,6 +52,56 @@ Current variants:
 - `root-baseurl` — `baseUrl: '/'`, port 3100
 - `non-root-baseurl` — `baseUrl: '/fixture-base/'`, port 3101
 - `options-combined` — `baseUrl: '/'`, port 3102, all five plugin options set
+
+Ports are for `site`; `site-canary` serves the same variants on 3200–3202
+(`variantPort`), so a server left running for one site is never reused for the
+other.
+
+## Fixture sites: one per Docusaurus version
+
+The variant matrix runs once per fixture site. Each site is its own workspace
+package because one `package.json` can hold only one Docusaurus version:
+
+- `site` — the Docusaurus release users run today (v3)
+- `site-canary` — an exact `4.0.0-canary-*` version, so v4 breakage shows up
+  on the PR that causes it rather than after the v4 release
+
+They differ only in `package.json`: `site-canary/docusaurus.config.ts`
+re-exports `site`'s config, which points at its docs and sidebars with
+absolute paths, so a spec means the same thing on both. `FIXTURE_SITE`
+selects the site for the build script, `playwright.config.ts` and
+`tests/helpers.ts`. CI runs one job per site.
+
+### Bumping the canary
+
+Dependabot bumps the pin in its monthly run, in a PR of its own (the
+`docusaurus` group in `.github/dependabot.yml`). Its 7-day cooldown matches
+`minimumReleaseAge` in `pnpm-workspace.yaml`. When that PR fails
+`e2e (site-canary)`, or to bump by hand:
+
+1. Pick a version from `npm view @docusaurus/core time` **published at least 7
+   days ago** — `minimumReleaseAge` refuses newer ones.
+2. Set `@docusaurus/core` and `@docusaurus/preset-classic` in
+   `fixtures/site-canary/package.json` to that exact version, then
+   `pnpm install`. Raise `react` / `react-dom` if the canary's peer range moved.
+3. Run `pnpm test:e2e:canary` on Node 26.13+ (check `engines.node` of the
+   canary; raise the Node version of the `site-canary` CI job if it moved).
+4. Fix what breaks in the plugin, keeping v3 green, in the same PR.
+
+### After the v4 release
+
+Rename `site-canary` to `site-v4` and replace the pin with `^4.0.0`. The name
+appears in:
+
+- the directory and the `name` in its `package.json` (`@fixtures/site-v4`)
+- `fixtureSites` in `fixtures/variants.ts`
+- the `test:e2e:canary` script in the root `package.json`
+- the `ignore` list in `.changeset/config.json`
+- the `e2e` matrix in `.github/workflows/ci.yml`
+
+When v3 support ends ([#125][drop-v3]), drop `site` from the matrix.
+
+[drop-v3]: https://github.com/toasty-kj/docusaurus-plugin-pagefind/issues/125
 
 ## Why builds are serialized outside Playwright
 
@@ -83,7 +141,7 @@ assertion true?*
 token is present" assertion in `no-options/`, or it would pass just as well if
 the token had never been indexable.
 
-The suite runs 55 executions off three builds. Total executions are deliberately
+The suite runs 61 executions off three builds per fixture site. Total executions are deliberately
 *not* minimised: the three serialized `docusaurus build` runs dominate the
 runtime and are fixed, while browser assertions are cheap and run in parallel —
 so `tests/shared/` runs on all three variants rather than being gated to one.
