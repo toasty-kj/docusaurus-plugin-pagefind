@@ -1,6 +1,6 @@
 {
 	"name": "docusaurus-plugin-pagefind",
-	"version": "0.4.0",
+	"version": "0.5.0",
 	"description": "Pagefind search plugin for Docusaurus with DocSearch UI",
 	"keywords": [
 		"docusaurus",
