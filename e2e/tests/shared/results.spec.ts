@@ -36,6 +36,29 @@ test('the selected hit keeps the mark color for the query term', async ({
 	expect(actual).toBe(expected)
 })
 
+for (const theme of ['light', 'dark'] as const) {
+	test(`the query term uses the site's primary color in ${theme} mode`, async ({
+		page
+	}) => {
+		await expectHits(page, CONTROL_TOKEN)
+		await page.evaluate((t) => {
+			document.documentElement.dataset.theme = t
+		}, theme)
+
+		const mark = hits(page).first().locator('mark').first()
+		await expect(mark).toBeVisible()
+		const { actual, expected } = await mark.evaluate((el) => {
+			const probe = document.createElement('span')
+			probe.style.color = 'var(--ifm-color-primary)'
+			el.after(probe)
+			const expected = getComputedStyle(probe).color
+			probe.remove()
+			return { actual: getComputedStyle(el).color, expected }
+		})
+		expect(actual).toBe(expected)
+	})
+}
+
 test('clicking a section hit navigates to its anchor', async ({ page }) => {
 	await expectHits(page, 'zzsectiontoken')
 
