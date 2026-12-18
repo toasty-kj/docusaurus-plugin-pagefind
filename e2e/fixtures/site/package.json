@@ -14,7 +14,7 @@
 	},
 	"devDependencies": {
 		"@docusaurus/tsconfig": "^3.10.2",
-		"pagefind": "^1.5.2",
+		"pagefind": "^1.6.0",
 		"typescript": "^5.9.3"
 	}
 }
