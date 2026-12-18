@@ -1,5 +1,15 @@
 # docusaurus-plugin-pagefind
 
+## 0.5.0
+
+### Minor Changes
+
+- f1a9972: Highlight the query term in search results with the site's primary color (`--ifm-color-primary`) instead of a fixed teal, so it matches the rest of the site in light and dark mode. This is a visible change: a site that never sets a primary color now sees Infima's default blue (`#3578e5`), and a site created from the classic template sees its green.
+
+### Patch Changes
+
+- 14c50c7: Keep the highlighted query term visible in the selected hit under CSS cascade layers (on by default in Docusaurus v4). `@docsearch/css` forces that color with a layered `!important`, which beat the plugin's unlayered `!important` and rendered the term white on a near-white row.
+
 ## 0.4.0
 
 ### Minor Changes
