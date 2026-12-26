@@ -90,7 +90,7 @@ loads it with `import(/* webpackIgnore: true */ url)` (see below).
 ### `configureWebpack` signature
 
 - Docusaurus v4 kept the positional `configureWebpack(config, isServer, utils, content)`
-  signature and the hook is not deprecated (what v4 deprecates is the Webpack *bundler*).
+  signature and the hook is not deprecated (what v4 deprecates is the Webpack _bundler_).
 
 ## Invariants worth knowing
 

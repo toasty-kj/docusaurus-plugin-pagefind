@@ -19,7 +19,7 @@
 	},
 	"packageManager": "pnpm@11.18.0",
 	"devDependencies": {
-		"@biomejs/biome": "2.5.5",
+		"@biomejs/biome": "2.6.11",
 		"@changesets/cli": "^2.31.1",
 		"@docusaurus/tsconfig": "^3.10.2",
 		"@playwright/test": "^1.66.1",
@@ -29,6 +29,6 @@
 		"typescript": "^5.9.3"
 	},
 	"lint-staged": {
-		"(*.ts|*.json)": "biome check --write"
+		"(*.ts|*.json|*.md|*.yml|*.yaml)": "biome check --write --no-errors-on-unmatched"
 	}
 }

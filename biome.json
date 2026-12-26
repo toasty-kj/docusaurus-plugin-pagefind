@@ -1,5 +1,5 @@
 {
-	"$schema": "https://biomejs.dev/schemas/2.5.5/schema.json",
+	"$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
 	"vcs": {
 		"enabled": true,
 		"clientKind": "git",
@@ -7,7 +7,7 @@
 	},
 	"files": {
 		"ignoreUnknown": false,
-		"includes": ["**", "!**/.claude", "!**/.worktrees"]
+		"includes": ["**", "!**/.claude", "!**/.worktrees", "!**/CHANGELOG.md"]
 	},
 	"formatter": {
 		"enabled": true,
@@ -40,6 +40,11 @@
 			"quoteStyle": "single",
 			"trailingCommas": "none",
 			"semicolons": "asNeeded"
+		}
+	},
+	"markdown": {
+		"parser": {
+			"frontmatter": true
 		}
 	},
 	"assist": {

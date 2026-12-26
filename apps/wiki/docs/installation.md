@@ -23,9 +23,7 @@ pnpm add -D pagefind
 
 ```ts title="docusaurus.config.ts"
 const config = {
-  plugins: [
-    ['docusaurus-plugin-pagefind', {}],
-  ],
+	plugins: [['docusaurus-plugin-pagefind', {}]]
 }
 ```
 

@@ -1,7 +1,7 @@
 # AGENTS.md — Development Guide for AI Agents & Contributors
 
 This file is the map. `CLAUDE.md` is a symlink to it, so Codex and Claude read the
-same source of record. For *how* this repo is set up to be worked by agents (the
+same source of record. For _how_ this repo is set up to be worked by agents (the
 principles behind that choice), see [`docs/harness-engineering.md`](./docs/harness-engineering.md).
 
 ## Repository Structure
