@@ -25,17 +25,17 @@ because of `e2e/package.json`'s `"type": "module"`.
 
 ## Layout
 
-| Path                             | Role                                                       |
-| -------------------------------- | ---------------------------------------------------------- |
-| `fixtures/variants.ts`           | Single source of truth for the variant matrix               |
-| `fixtures/site/`                 | The site under test (`@fixtures/site`); owns docs + config  |
-| `fixtures/site-canary/`          | The same site on a pinned Docusaurus canary                 |
-| `scripts/build-fixtures.mts`     | Builds each variant sequentially, before Playwright starts  |
-| `playwright.config.ts`           | Derives projects + webServers from `variants.ts`            |
-| `tests/helpers.ts`               | Shared search helpers (not a spec — no project matches it)  |
-| `tests/shared/`                  | Specs true under every build                                |
-| `tests/no-options/`              | Specs true only when no plugin options are set              |
-| `tests/options/`                 | Specs true only for the combined-options build              |
+| Path                         | Role                                                       |
+| ---------------------------- | ---------------------------------------------------------- |
+| `fixtures/variants.ts`       | Single source of truth for the variant matrix              |
+| `fixtures/site/`             | The site under test (`@fixtures/site`); owns docs + config |
+| `fixtures/site-canary/`      | The same site on a pinned Docusaurus canary                |
+| `scripts/build-fixtures.mts` | Builds each variant sequentially, before Playwright starts |
+| `playwright.config.ts`       | Derives projects + webServers from `variants.ts`           |
+| `tests/helpers.ts`           | Shared search helpers (not a spec — no project matches it) |
+| `tests/shared/`              | Specs true under every build                               |
+| `tests/no-options/`          | Specs true only when no plugin options are set             |
+| `tests/options/`             | Specs true only for the combined-options build             |
 
 ## The variant matrix
 
@@ -105,11 +105,11 @@ When v3 support ends ([#125][drop-v3]), drop `site` from the matrix.
 
 ## Why builds are serialized outside Playwright
 
-Fixtures are built by `scripts/build-fixtures.mts` *before* `playwright test`
+Fixtures are built by `scripts/build-fixtures.mts` _before_ `playwright test`
 runs, not in `globalSetup` or in the `webServer` commands. Playwright starts
 webServers in parallel and before `globalSetup`, and concurrent
 `docusaurus build` runs against the same site directory race on the shared
-`.docusaurus/` dir and webpack cache. The `webServer` entries only *serve*
+`.docusaurus/` dir and webpack cache. The `webServer` entries only _serve_
 output that already exists.
 
 Serving goes through `docusaurus serve` rather than a plain static server
@@ -129,8 +129,8 @@ Because a spec runs only where its expectations hold, expectations are
 hardcoded. **No spec should branch on `test.info().project.name`.** If you find
 yourself wanting to, the spec is in the wrong tier — split it.
 
-Choosing a tier comes down to one question: *under which builds is this
-assertion true?*
+Choosing a tier comes down to one question: _under which builds is this
+assertion true?_
 
 - True everywhere → `tests/shared/`
 - True only without plugin options → `tests/no-options/`
@@ -142,13 +142,13 @@ token is present" assertion in `no-options/`, or it would pass just as well if
 the token had never been indexable.
 
 The suite runs 61 executions off three builds per fixture site. Total executions are deliberately
-*not* minimised: the three serialized `docusaurus build` runs dominate the
+_not_ minimised: the three serialized `docusaurus build` runs dominate the
 runtime and are fixed, while browser assertions are cheap and run in parallel —
 so `tests/shared/` runs on all three variants rather than being gated to one.
 
 ## Writing specs
 
-Specs get the variant's origin *and* `baseUrl` through Playwright's `baseURL`,
+Specs get the variant's origin _and_ `baseUrl` through Playwright's `baseURL`,
 so they need no knowledge of which variant they're running under. Use relative
 paths:
 

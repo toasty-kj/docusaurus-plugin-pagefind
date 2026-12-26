@@ -39,15 +39,15 @@ pnpm add -D pagefind
 ```ts
 // docusaurus.config.ts
 export default {
-  plugins: [
-    [
-      'docusaurus-plugin-pagefind',
-      {
-        forceLanguage: 'ja',          // optional: force pagefind language
-        excludeGlobs: ['**/hidden/**'], // optional: exclude pages from index
-      },
-    ],
-  ],
+	plugins: [
+		[
+			'docusaurus-plugin-pagefind',
+			{
+				forceLanguage: 'ja', // optional: force pagefind language
+				excludeGlobs: ['**/hidden/**'] // optional: exclude pages from index
+			}
+		]
+	]
 }
 ```
 
@@ -67,13 +67,13 @@ pnpm docusaurus serve
 
 ## Options
 
-| Option | Type | Default | Description |
-|---|---|---|---|
-| `forceLanguage` | `string` | — | Language code passed to pagefind |
-| `excludeSelectors` | `string[]` | `.navbar, footer, ...` | Extra CSS selectors excluded from index (added on top of the built-in exclusions) |
-| `rootSelector` | `string` | — | Root element for indexing |
-| `excludeGlobs` | `string[]` | — | Pages to exclude (glob relative to outDir) |
-| `breadcrumbs` | `boolean` | `true` | Show the Docusaurus breadcrumbs of a page with its results. A page can set its own with `data-pagefind-meta="breadcrumb:…"` |
+| Option             | Type       | Default                | Description                                                                                                                 |
+| ------------------ | ---------- | ---------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `forceLanguage`    | `string`   | —                      | Language code passed to pagefind                                                                                            |
+| `excludeSelectors` | `string[]` | `.navbar, footer, ...` | Extra CSS selectors excluded from index (added on top of the built-in exclusions)                                           |
+| `rootSelector`     | `string`   | —                      | Root element for indexing                                                                                                   |
+| `excludeGlobs`     | `string[]` | —                      | Pages to exclude (glob relative to outDir)                                                                                  |
+| `breadcrumbs`      | `boolean`  | `true`                 | Show the Docusaurus breadcrumbs of a page with its results. A page can set its own with `data-pagefind-meta="breadcrumb:…"` |
 
 ## Swizzling
 

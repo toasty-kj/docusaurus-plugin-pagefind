@@ -1,7 +1,7 @@
 # Harness Engineering — how this repo is set up for agents
 
 This repository is worked primarily by coding agents (Codex, Claude Code). This
-document explains the *setup* that makes that reliable and the principles behind
+document explains the _setup_ that makes that reliable and the principles behind
 it, so the structure survives as the code grows.
 
 It adapts the ideas in OpenAI's [*Harness Engineering: Using Codex in an
@@ -68,7 +68,7 @@ Already mechanical in this repo:
   can never silently ship undocumented — the omission surfaces at review time
   instead of relying on the contributor to remember.
 - **Structural invariants in code, not prose**: e.g. `resolveOptions` makes
-  `excludeSelectors` *additive* so the default chrome exclusions can never be
+  `excludeSelectors` _additive_ so the default chrome exclusions can never be
   silently dropped; `runPagefind` takes an injectable `load` so tests never touch
   the real ESM package.
 - **Typecheck + build** are the objective gates (`pnpm typecheck`, `pnpm build`);
@@ -110,20 +110,20 @@ increments rather than in a painful quarterly cleanup:
 
 ## What's in place vs. worth adding
 
-| Practice | Status |
-|---|---|
-| Lean `AGENTS.md` map + `CLAUDE.md` symlink | ✅ in place |
-| Local-only working notes policy | ✅ in place |
+| Practice                                               | Status      |
+| ------------------------------------------------------ | ----------- |
+| Lean `AGENTS.md` map + `CLAUDE.md` symlink             | ✅ in place |
+| Local-only working notes policy                        | ✅ in place |
 | Mechanical style/complexity enforcement (Biome, husky) | ✅ in place |
-| Injectable seams for testability | ✅ in place |
-| Runnable demo instance (`apps/wiki`) | ✅ in place |
-| Automated release (Changesets) | ✅ in place |
-| Changeset presence enforced in CI | ✅ in place |
+| Injectable seams for testability                       | ✅ in place |
+| Runnable demo instance (`apps/wiki`)                   | ✅ in place |
+| Automated release (Changesets)                         | ✅ in place |
+| Changeset presence enforced in CI                      | ✅ in place |
 | Vendored API references (`docs/references/*-llms.txt`) | ✅ in place |
-| Browser-level E2E coverage | ✅ in place |
-| CI-enforced doc freshness / link-check | ⬜ not yet |
+| Browser-level E2E coverage                             | ✅ in place |
+| CI-enforced doc freshness / link-check                 | ⬜ not yet  |
 
 ## Source
 
-Ryan Lopopolo, *Harness Engineering: Using Codex in an Agent-First World*,
+Ryan Lopopolo, _Harness Engineering: Using Codex in an Agent-First World_,
 OpenAI, 2026-02-11 — https://openai.com/index/harness-engineering/
